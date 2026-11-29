@@ -1,0 +1,81 @@
+name: GreenBasket CI-CD
+ 
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+ 
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+ 
+jobs:
+  ci:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+ 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+ 
+      - name: Validate required files
+        run: |
+          required_files=(
+            index.html
+            products.html
+            cart.html
+            style.css
+            business-logic.js
+            script.js
+            package.json
+            tests/shopping.test.js
+          )
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+            echo "Found: $file"
+          done
+ 
+      - name: Validate JavaScript syntax
+        run: |
+          node --check business-logic.js
+          node --check script.js
+          node --check tests/shopping.test.js
+ 
+      - name: Run automated tests
+        run: npm test
+ 
+      - name: Prepare website artifact
+        run: |
+          mkdir -p dist
+          cp index.html products.html cart.html style.css business-logic.js script.js dist/
+          touch dist/.nojekyll
+ 
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+ 
+  deploy:
+    name: Deploy
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
