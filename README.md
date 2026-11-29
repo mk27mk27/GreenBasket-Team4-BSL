@@ -7,7 +7,7 @@ GreenBasket is a simple online grocery shopping website developed as part of the
 ## Team Members
 - Mano Krishna – GitHub Repository Management and CI/CD
 - Kamil – Frontend UI Development
-- Ishwarya – Business Logic Development
+- Ishwa Bharath – Business Logic Development
 - Nisha – Shopping Cart Integration
 - Abinaya – Testing and Quality Assurance
 
