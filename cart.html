@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"/>
+ <meta content="width=device-width, initial-scale=1" name="viewport"/>
+ <title>
+  Your Basket | GreenBasket
+ </title>
+ <link href="style.css" rel="stylesheet"/>
+ <script defer="" src="business-logic.js">
+ </script>
+ <script defer="" src="script.js">
+ </script>
+</head>
+<body>
+ <header class="nav glass">
+  <a class="brand" href="index.html">
+   <b>
+    G
+   </b>
+   greenbasket
+  </a>
+  <nav>
+   <a href="index.html">
+    Home
+   </a>
+   <a href="products.html">
+    Shop
+   </a>
+   <a class="active" href="cart.html">
+    Cart
+    <i data-cart-count="">
+     0
+    </i>
+   </a>
+  </nav>
+ </header>
+ <main class="wrap page">
+  <p class="eyebrow">
+   YOUR SELECTION
+  </p>
+  <h1>
+   Your basket,
+   <br/>
+   <em>
+    your way.
+   </em>
+  </h1>
+  <p class="muted">
+   Review quantities and your final payable amount.
+  </p>
+  <section class="cart-layout">
+   <div class="glass cart-box">
+    <div class="section-title">
+     <div>
+      <label>
+       BASKET CONTENTS
+      </label>
+      <h2>
+       Selected items
+      </h2>
+     </div>
+     <a href="products.html">
+      + Add more
+     </a>
+    </div>
+    <div id="cart-items">
+     <p class="empty">
+      Your basket is empty.
+      <a href="products.html">
+       Continue shopping
+      </a>
+      .
+     </p>
+    </div>
+   </div>
+   <aside class="glass summary">
+    <label>
+     ORDER SUMMARY
+    </label>
+    <h2>
+     Bill details
+    </h2>
+    <div class="sumline">
+     <span>
+      Subtotal
+     </span>
+     <strong id="subtotal">
+      ₹0
+     </strong>
+    </div>
+    <div class="sumline">
+     <span>
+      Discount
+      <small>
+       10% at ₹500+
+      </small>
+     </span>
+     <strong id="discount">
+      −₹0
+     </strong>
+    </div>
+    <div class="sumtotal">
+     <span>
+      Final payable
+     </span>
+     <strong id="final-total">
+      ₹0
+     </strong>
+    </div>
+    <p class="saving" id="saving-note">
+     Add items worth ₹500 to unlock 10% savings.
+    </p>
+    <a class="btn full" href="products.html">
+     Continue shopping
+    </a>
+    <small class="fine">
+     Demo portal only. No payment is collected.
+    </small>
+   </aside>
+  </section>
+ </main>
+ <footer>
+  © 2026 GreenBasket Retail Solutions
+  <span>
+   Thank you for shopping thoughtfully.
+  </span>
+ </footer>
+</body>
+</html>
