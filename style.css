@@ -1,263 +1,460 @@
-<!DOCTYPE html> 
-
-<html lang="en"> 
-
-<head> 
-
-<meta charset="utf-8"/> 
-
-<meta content="width=device-width, initial-scale=1" name="viewport"/> 
-
-<title> 
-
-  Your Basket | GreenBasket 
-
-</title> 
-
-<link href="style.css" rel="stylesheet"/> 
-
-<script defer="" src="business-logic.js"> 
-
-</script> 
-
-<script defer="" src="script.js"> 
-
-</script> 
-
-</head> 
-
-<body> 
-
-<header class="nav glass"> 
-
-  <a class="brand" href="index.html"> 
-
-   <b> 
-
-    G 
-
-   </b> 
-
-   greenbasket 
-
-  </a> 
-
-  <nav> 
-
-   <a href="index.html"> 
-
-    Home 
-
-   </a> 
-
-   <a href="products.html"> 
-
-    Shop 
-
-   </a> 
-
-   <a class="active" href="cart.html"> 
-
-    Cart 
-
-    <i data-cart-count=""> 
-
-     0 
-
-    </i> 
-
-   </a> 
-
-  </nav> 
-
-</header> 
-
-<main class="wrap page"> 
-
-  <p class="eyebrow"> 
-
-   YOUR SELECTION 
-
-  </p> 
-
-  <h1> 
-
-   Your basket, 
-
-   <br/> 
-
-   <em> 
-
-    your way. 
-
-   </em> 
-
-  </h1> 
-
-  <p class="muted"> 
-
-   Review quantities and your final payable amount. 
-
-  </p> 
-
-  <section class="cart-layout"> 
-
-   <div class="glass cart-box"> 
-
-    <div class="section-title"> 
-
-     <div> 
-
-      <label> 
-
-       BASKET CONTENTS 
-
-      </label> 
-
-      <h2> 
-
-       Selected items 
-
-      </h2> 
-
-     </div> 
-
-     <a href="products.html"> 
-
-      + Add more 
-
-     </a> 
-
-    </div> 
-
-    <div id="cart-items"> 
-
-     <p class="empty"> 
-
-      Your basket is empty. 
-
-      <a href="products.html"> 
-
-       Continue shopping 
-
-      </a> 
-
-      . 
-
-     </p> 
-
-    </div> 
-
-   </div> 
-
-   <aside class="glass summary"> 
-
-    <label> 
-
-     ORDER SUMMARY 
-
-    </label> 
-
-    <h2> 
-
-     Bill details 
-
-    </h2> 
-
-    <div class="sumline"> 
-
-     <span> 
-
-      Subtotal 
-
-     </span> 
-
-     <strong id="subtotal"> 
-
-      ₹0 
-
-     </strong> 
-
-    </div> 
-
-    <div class="sumline"> 
-
-     <span> 
-
-      Discount 
-
-      <small> 
-
-       10% at ₹500+ 
-
-      </small> 
-
-     </span> 
-
-     <strong id="discount"> 
-
-      −₹0 
-
-     </strong> 
-
-    </div> 
-
-    <div class="sumtotal"> 
-
-     <span> 
-
-      Final payable 
-
-     </span> 
-
-     <strong id="final-total"> 
-
-      ₹0 
-
-     </strong> 
-
-    </div> 
-
-    <p class="saving" id="saving-note"> 
-
-     Add items worth ₹500 to unlock 10% savings. 
-
-    </p> 
-
-    <a class="btn full" href="products.html"> 
-
-     Continue shopping 
-
-    </a> 
-
-    <small class="fine"> 
-
-     Demo portal only. No payment is collected. 
-
-    </small> 
-
-   </aside> 
-
-  </section> 
-
-</main> 
-
-<footer> 
-
-  © 2026 GreenBasket Retail Solutions 
-
-  <span> 
-
-   Thank you for shopping thoughtfully. 
-
-  </span> 
-
-</footer> 
-
-</body> 
-
-</html> 8px; 
-
-    } 
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+ 
+:root {
+    --bg:#071d18;
+    --mint:#bdf28e;
+    --green:#68d49a;
+    --white:#f2fff8;
+    --muted:#a9c1b5;
+    --panel:rgba(255,255,255,.075);
+    --line:rgba(255,255,255,.14);
+}
+* {
+    box-sizing:border-box;
+}
+body {
+    margin:0;
+    min-height:100vh;
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    background:radial-gradient(ellipse at 15% 8%,#174b38,transparent 35%),radial-gradient(ellipse at 90% 45%,#183d35,transparent 32%),var(--bg);
+}
+a {
+    color:inherit;
+    text-decoration:none;
+}
+.glass {
+    background:var(--panel);
+    border:1px solid var(--line);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    box-shadow:0 22px 65px #0004;
+    border-radius:23px;
+}
+.nav {
+    width:min(1120px,calc(100% - 36px));
+    margin:20px auto;
+    padding:13px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.brand {
+    font:800 20px Manrope;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.brand b {
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    background:linear-gradient(135deg,var(--mint),var(--green));
+    color:#09251a;
+}
+nav {
+    display:flex;
+    gap:7px;
+}
+nav a {
+    font-size:12px;
+    color:var(--muted);
+    padding:10px 13px;
+    border-radius:22px;
+}
+nav a.active,nav a:hover {
+    background:#ffffff18;
+    color:white;
+}
+nav i {
+    font-style:normal;
+    background:var(--mint);
+    color:#09251a;
+    border-radius:20px;
+    padding:2px 6px;
+}
+.wrap {
+    width:min(1060px,calc(100% - 36px));
+    margin:auto;
+}
+.hero {
+    margin:35px 0 20px;
+    padding:55px 7%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    min-height:440px;
+    overflow:hidden;
+}
+.eyebrow,.product-body label,.section-title label,.summary label {
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--mint);
+    font-weight:700;
+}
+.hero h1,.page h1 {
+    font:800 clamp(45px,7vw,75px)/1 Manrope;
+    letter-spacing:-4px;
+    margin:17px 0;
+}
+.hero h1 em,.page h1 em {
+    font-style:normal;
+    color:var(--mint);
+}
+.muted {
+    color:var(--muted);
+    line-height:1.75;
+    font-size:13px;
+    max-width:520px;
+}
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(110deg,var(--mint),var(--green));
+    color:#09251a;
+    padding:13px 19px;
+    font:700 12px 'DM Sans';
+    cursor:pointer;
+}
+.btn:hover {
+    filter:brightness(1.08);
+    transform:translateY(-1px);
+}
+.light {
+    background:#f1fff6;
+    color:#102c20;
+}
+.micro {
+    font-size:10px;
+    color:var(--muted);
+    margin-top:24px;
+}
+.hero-art {
+    height:280px;
+    display:grid;
+    place-items:center;
+    position:relative;
+}
+.halo {
+    position:absolute;
+    width:260px;
+    height:260px;
+    border:1px solid #d5ffe12b;
+    border-radius:50%;
+    box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;
+}
+.hero-art span {
+    font-size:135px;
+    z-index:1;
+    filter:drop-shadow(0 20px 20px #0005);
+}
+.hero-art small {
+    position:absolute;
+    right:0;
+    bottom:5px;
+    padding:13px 17px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:#ffffff12;
+    color:var(--mint);
+}
+.features {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0 60px;
+}
+.features article {
+    padding:22px;
+}
+.features label {
+    color:var(--mint);
+}
+.features h3,.product h2 {
+    font-family:Manrope;
+}
+.features p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+.promo {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:28px 32px;
+    margin-bottom:65px;
+}
+.promo h2 {
+    font:700 24px Manrope;
+    max-width:570px;
+}
+.page {
+    padding:48px 0 65px;
+}
+.page h1 {
+    font-size:clamp(42px,6vw,62px);
+}
+.notice {
+    padding:13px 16px;
+    margin:20px 0;
+    color:var(--muted);
+    font-size:12px;
+}
+.products {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+.product {
+    overflow:hidden;
+}
+.visual {
+    height:170px;
+    display:grid;
+    place-items:center;
+    font-size:82px;
+    position:relative;
+}
+.visual small {
+    position:absolute;
+    top:13px;
+    left:15px;
+    font-size:9px;
+    letter-spacing:1px;
+    color:#183525;
+}
+.avocado {
+    background:linear-gradient(135deg,#c6f39a,#6cbf82);
+}
+.orange {
+    background:linear-gradient(135deg,#ffdb9a,#f5a65b);
+}
+.berry {
+    background:linear-gradient(135deg,#ffc0b7,#ed8b91);
+}
+.product-body {
+    padding:18px;
+}
+.product-body h2 {
+    margin:6px 0;
+}
+.product-body label {
+    font-size:9px;
+}
+.product-body .muted {
+    font-size:11px;
+}
+.price-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:17px 0;
+    font-size:11px;
+}
+.price-row strong {
+    font-size:17px;
+}
+.price-row small {
+    font-size:9px;
+    color:var(--muted);
+    font-weight:400;
+}
+.price-row input {
+    width:54px;
+    padding:7px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:#ffffff10;
+    color:white;
+}
+.add {
+    width:100%;
+}
+.center {
+    text-align:center;
+    margin:28px 0;
+}
+.cart-layout {
+    display:grid;
+    grid-template-columns:1.5fr .8fr;
+    gap:17px;
+    align-items:start;
+}
+.cart-box,.summary {
+    padding:23px;
+}
+.section-title {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.section-title h2,.summary h2 {
+    font-family:Manrope;
+    margin:7px 0 16px;
+}
+.section-title>a {
+    color:var(--mint);
+    font-size:11px;
+}
+.empty {
+    color:var(--muted);
+    padding:25px 0;
+    font-size:12px;
+}
+.empty a {
+    color:var(--mint);
+}
+.cart-item {
+    display:grid;
+    grid-template-columns:45px 1fr auto auto;
+    gap:12px;
+    align-items:center;
+    border-top:1px solid var(--line);
+    padding:14px 0;
+}
+.cart-emoji {
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#ffffff12;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+.cart-name {
+    display:grid;
+    gap:5px;
+    font-size:12px;
+}
+.cart-name small {
+    color:var(--muted);
+    font-size:10px;
+}
+.remove {
+    background:none;
+    border:0;
+    color:#ffaaa5;
+    cursor:pointer;
+    font-size:10px;
+}
+.sumline,.sumtotal {
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+}
+.sumline span {
+    color:var(--muted);
+}
+.sumline small {
+    display:block;
+    font-size:9px;
+    margin-top:4px;
+}
+.sumline strong,.saving,.sumtotal strong {
+    color:var(--mint);
+}
+.sumtotal {
+    border:0;
+    font-size:14px;
+    padding-top:19px;
+}
+.sumtotal strong {
+    font-size:20px;
+}
+.saving {
+    font-size:11px;
+    min-height:32px;
+    line-height:1.5;
+}
+.full {
+    width:100%;
+}
+.fine {
+    display:block;
+    text-align:center;
+    color:#82998e;
+    font-size:9px;
+    margin-top:12px;
+}
+footer {
+    width:min(1060px,calc(100% - 36px));
+    margin:auto;
+    border-top:1px solid #ffffff19;
+    padding:20px 0 27px;
+    display:flex;
+    justify-content:space-between;
+    color:#82998e;
+    font-size:10px;
+}
+@media(max-width:740px) {
+    .nav {
+        width:calc(100% - 22px);
+        padding:11px;
+    }
+    .brand {
+        font-size:16px;
+    }
+    nav {
+        gap:0;
+    }
+    nav a {
+        padding:9px 7px;
+        font-size:10px;
+    }
+    .wrap {
+        width:calc(100% - 26px);
+    }
+    .hero {
+        grid-template-columns:1fr;
+        padding:35px 24px;
+    }
+    .hero-art {
+        height:220px;
+    }
+    .hero-art span {
+        font-size:105px;
+    }
+    .halo {
+        width:205px;
+        height:205px;
+    }
+    .features,.products,.cart-layout {
+        grid-template-columns:1fr;
+    }
+    .features {
+        margin-bottom:40px;
+    }
+    .promo {
+        align-items:flex-start;
+        flex-direction:column;
+        padding:22px;
+    }
+    .promo h2 {
+        font-size:20px;
+    }
+    .cart-box,.summary {
+        padding:17px;
+    }
+    .cart-item {
+        grid-template-columns:40px 1fr auto;
+        gap:8px;
+    }
+    .remove {
+        grid-column:2;
+        justify-self:start;
+    }
+    footer {
+        flex-direction:column;
+        gap:8px;
+    }
 }
