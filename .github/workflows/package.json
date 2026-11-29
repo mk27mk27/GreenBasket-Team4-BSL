@@ -1,0 +1,9 @@
+{
+  "name": "greenbasket-shopping-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GreenBasket static shopping portal",
+  "scripts": {
+    "test": "node --test"
+  }
+}
