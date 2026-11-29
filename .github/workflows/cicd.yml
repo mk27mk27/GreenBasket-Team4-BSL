@@ -1,30 +1,41 @@
+
 name: GreenBasket CI-CD
- 
+
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+
   workflow_dispatch:
- 
+
 permissions:
   contents: read
- 
+
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
- 
+
 jobs:
+
+  # ----------------------------------------
+  # JOB 1: CONTINUOUS INTEGRATION
+  # ----------------------------------------
+
   ci:
-    name: Build & Test
+    name: Build and Test
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout source
+
+      - name: Checkout source code
         uses: actions/checkout@v4
- 
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
- 
+
+      # STEP 1: Validate project files
+
       - name: Validate required files
         run: |
           required_files=(
@@ -37,45 +48,114 @@ jobs:
             package.json
             tests/shopping.test.js
           )
+
           for file in "${required_files[@]}"; do
             if [ ! -f "$file" ]; then
-              echo "Missing required file: $file"
+              echo "::error::Missing required file: $file"
               exit 1
             fi
+
             echo "Found: $file"
           done
- 
+
+      # STEP 2: Validate JavaScript syntax
+
       - name: Validate JavaScript syntax
         run: |
           node --check business-logic.js
           node --check script.js
           node --check tests/shopping.test.js
- 
-      - name: Run automated tests
+
+      # STEP 3: Install dependencies
+
+      - name: Install dependencies
+        run: npm install
+
+      # STEP 4: Execute automated test cases
+
+      - name: Run automated test cases
         run: npm test
- 
+
+      # STEP 5: Prepare deployment files
+
       - name: Prepare website artifact
         run: |
           mkdir -p dist
-          cp index.html products.html cart.html style.css business-logic.js script.js dist/
+
+          cp index.html products.html cart.html \
+             style.css business-logic.js script.js dist/
+
           touch dist/.nojekyll
- 
+
+      # STEP 6: Upload website artifact
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
- 
-  deploy:
-    name: Deploy
+
+      # STEP 7: Record failure information
+
+      - name: Record CI failure details
+        if: failure()
+        run: |
+          echo "## CI Pipeline Failure" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "The Continuous Integration job failed." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Possible causes:" >> $GITHUB_STEP_SUMMARY
+          echo "- Missing project files" >> $GITHUB_STEP_SUMMARY
+          echo "- JavaScript syntax errors" >> $GITHUB_STEP_SUMMARY
+          echo "- Failed automated test assertions" >> $GITHUB_STEP_SUMMARY
+          echo "- Dependency installation errors" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Check the first failed step in the Actions logs to identify the root cause." >> $GITHUB_STEP_SUMMARY
+
+  # ----------------------------------------
+  # JOB 2: FAILURE ANALYSIS
+  # ----------------------------------------
+
+  failure-analysis:
+    name: Failure Analysis
     needs: ci
+    if: always() && needs.ci.result == 'failure'
     runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Report failed CI and skipped deployment
+        run: |
+          echo "## Root Cause Analysis" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "CI Status: FAILED" >> $GITHUB_STEP_SUMMARY
+          echo "Deployment Status: SKIPPED" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "The deployment was skipped because the CI job did not succeed." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Review the failed CI step and correct the source code or test case." >> $GITHUB_STEP_SUMMARY
+          echo "Push the corrected changes to main to trigger recovery." >> $GITHUB_STEP_SUMMARY
+
+  # ----------------------------------------
+  # JOB 3: CONTINUOUS DEPLOYMENT
+  # ----------------------------------------
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: ci
+    if: needs.ci.result == 'success'
+
+    runs-on: ubuntu-latest
+
     permissions:
       pages: write
       id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
