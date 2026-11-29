@@ -1,0 +1,19 @@
+
+{
+  "name": "greenbasket-online-shopping-portal",
+  "version": "1.0.0",
+  "description": "A static online grocery shopping portal with automated testing and CI/CD.",
+  "main": "business-logic.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "greenbasket",
+    "grocery",
+    "shopping",
+    "devops",
+    "ci-cd"
+  ],
+  "author": "GreenBasket Team 4",
+  "license": "MIT"
+}
